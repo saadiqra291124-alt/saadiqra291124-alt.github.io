@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shamsad Ali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  academic personal site, calm and precise
+   IDEA   a journal cover / crystal-structure plate: one cage, a guest held inside
+   PICTURE a slowly turning Pd6L4 octahedral cage with a guest in its cavity
+   COLOUR white ground, deep cobalt field, palladium silver, magenta guest accent
+   TYPE   Manrope 800 display + Manrope text
+   LAYOUT cobalt hero band: name and role top-left, cage large right; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0e1534,#eef1ff);--mute:light-dark(#4a5275,#aab2d8);--line:light-dark(#dfe3f2,#26305e);--cob:light-dark(#1d36b8,#16247a);--cobInk:#ffffff;--acc:light-dark(#c8167a,#ff5db1);--soft:light-dark(#f2f4fc,#121b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:var(--cobInk);padding:12px max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.12)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+nav b{font-weight:800;font-size:17px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;opacity:.85;font-weight:500;font-size:15px;padding:8px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--cob);color:var(--cobInk);padding-top:clamp(24px,4vw,48px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+.role{font-size:clamp(17px,1.6vw,19px);margin:16px 0 0;font-weight:500;opacity:.95}
+.bio{margin:20px 0 0;max-width:34em;opacity:.88}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 clamp(28px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,.55)}
+.btn.solid{background:#fff;color:#1d36b8;border-color:#fff}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fig{position:relative;min-height:420px;align-self:stretch}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;right:0;bottom:14px;font-size:13px;opacity:.75;text-align:right}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px;order:2}.links{margin-bottom:8px}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Shamsad Ali</b>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#skills">Expertise</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Shamsad Ali</h1>
+      <p class="role">PhD scholar, Department of Inorganic and Physical Chemistry<br>Indian Institute of Science, Bengaluru</p>
+      <p class="bio">I work in supramolecular chemistry in the group of Prof. Partha Sarathi Mukherjee. I build water-soluble palladium(II) cages and barrels, then use their hollow cavities as tiny flasks: binding guest molecules in water, steering which product forms, and running selective oxidations and light-driven reactions without traditional oxidants.</p>
+      <div class="links">
+        <a class="btn solid" href="https://scholar.google.com/citations?user=ipvOc0AAAAAJ&hl=en">Google Scholar</a>
+        <a class="btn" href="https://www.researchgate.net/profile/Shamsad-Ali">ResearchGate</a>
+        <a class="btn" href="#publications">Publications</a>
+      </div>
+    </div>
+    <div class="fig" aria-label="Illustration of an octahedral Pd6L4 coordination cage holding a guest molecule">
+      <svg id="cage" role="img" aria-hidden="true"></svg>
+      <div class="cap">Pd<sub>6</sub>L<sub>4</sub> octahedral cage with a guest in its cavity</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,3.6vw,42px)}
+.sec-h p{margin:0;color:var(--mute);max-width:36em}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.theme{background:var(--soft);border-radius:18px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.theme svg{width:100%;height:120px;display:block}
+.theme h3{font-size:20px}
+.theme p{margin:0;color:var(--mute);font-size:15.5px}
+.theme .ref{margin-top:auto;font-size:14px;font-weight:700;color:var(--acc);text-decoration:none}
+.theme .ref:hover{text-decoration:underline}
+@media(max-width:900px){.themes{grid-template-columns:minmax(0,1fr)}.theme{display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:20px}.theme svg{grid-row:span 3;height:100%;min-height:120px}}
+@media(max-width:520px){.theme{display:flex}.theme svg{height:110px}}
+</style>
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Chemistry inside cages</h2>
+      <p>The shape of a cage's cavity decides how a guest sits inside it, and that decides what the guest becomes.</p>
+    </div>
+    <div class="themes">
+      <article class="theme">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" opacity=".55"><path d="M40 20 L100 20 L120 60 L100 100 L40 100 L20 60Z"/><path d="M180 30 L280 30 L280 90 L180 90Z"/></g><circle cx="70" cy="60" r="14" fill="var(--acc)"/><rect x="214" y="48" width="32" height="24" rx="4" fill="var(--acc)"/><path d="M145 60h20" stroke="var(--mute)" stroke-width="2"/><text x="70" y="116" font-size="12" text-anchor="middle" fill="var(--mute)">cage A</text><text x="230" y="116" font-size="12" text-anchor="middle" fill="var(--mute)">cage B</text></svg>
+        <h3>Shape-controlled reactions</h3>
+        <p>The same substrate, placed inside Pd<sub>6</sub>L<sub>4</sub> cages of different shapes, gives different, non-isomeric products. Anthrone and anthracene derivatives follow divergent, chemo-selective pathways set by the cavity.</p>
+        <a class="ref" href="#p-jacs23">JACS 2023 · Inorg. Chem. 2025</a>
+      </article>
+      <article class="theme">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" opacity=".55"><path d="M110 15 L190 15 L230 60 L190 105 L110 105 L70 60Z"/></g><circle cx="150" cy="60" r="16" fill="var(--acc)"/><circle cx="30" cy="40" r="9" fill="var(--mute)" opacity=".5"/><circle cx="270" cy="85" r="9" fill="var(--mute)" opacity=".5"/><circle cx="262" cy="30" r="9" fill="var(--mute)" opacity=".5"/><circle cx="38" cy="88" r="9" fill="var(--mute)" opacity=".5"/></svg>
+        <h3>Selective oxidation by binding</h3>
+        <p>Benzylic C(sp<sup>3</sup>)–H bonds of alkylarenes oxidise inside an aqueous Pd<sub>6</sub>L<sub>4</sub> cage with no traditional oxidant. Because the cage binds fluorene more tightly than its bromo analogues, it picks fluorene out of a mixture and oxidises it selectively.</p>
+        <a class="ref" href="#p-chemsci25">Chem. Sci. 2025, first author</a>
+      </article>
+      <article class="theme">
+        <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" opacity=".55"><rect x="60" y="22" width="180" height="76" rx="38"/><path d="M60 60h180" stroke-dasharray="4 6"/></g><rect x="120" y="46" width="60" height="28" rx="14" fill="var(--acc)"/><g stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"><path d="M150 4v12M128 8l6 10M172 8l-6 10"/></g></svg>
+        <h3>Barrels for dyes and light</h3>
+        <p>A water-soluble Pd<sub>8</sub>L<sub>4</sub> barrel takes up a range of hydrophobic dyes in water. With a benzothiadiazole-dithiophene photosensitiser inside, it becomes a visible-light photocatalyst for C–H functionalisation of indoles.</p>
+        <a class="ref" href="#p-angew26">Angew. Chem. Int. Ed. 2026</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.yr{font-weight:800;font-size:22px;color:var(--cob);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .yr{color:#8fa2ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr{color:#8fa2ff}}
+.pub h3{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+.pub h3 a{text-decoration:none}
+.pub h3 a:hover{text-decoration:underline}
+.au{margin:6px 0 0;color:var(--mute);font-size:15px}
+.au b{color:var(--ink)}
+.jr{margin:4px 0 0;font-size:15px}
+.jr i{font-weight:700}
+.tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--acc);color:#fff;font-size:12.5px;font-weight:700;vertical-align:2px;white-space:nowrap}
+.doi{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.pub:target{background:var(--soft)}
+@media(max-width:520px){.pub{grid-template-columns:minmax(0,1fr)}.yr{font-size:17px}}
+</style>
+<section class="band" id="publications" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Publications</h2>
+      <p>Peer-reviewed articles, newest first. My name is in bold.</p>
+    </div>
+    <ol class="pubs" id="publist"></ol>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.panel{background:var(--soft);border-radius:18px;padding:26px}
+.panel h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:500;font-size:15px}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+.facts dt{color:var(--mute);font-size:15px}
+.facts dd{margin:0;font-weight:500}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap two">
+    <div class="panel">
+      <h2>Expertise</h2>
+      <ul class="chips">
+        <li>Coordination-driven self-assembly</li>
+        <li>Metal–organic cages</li>
+        <li>Host–guest chemistry in water</li>
+        <li>Photocatalysis</li>
+        <li>Synthetic organic chemistry</li>
+        <li>Organometallic synthesis</li>
+        <li>Organocatalysis</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>Lab</h2>
+      <dl class="facts">
+        <dt>Group</dt><dd>Prof. Partha Sarathi Mukherjee</dd>
+        <dt>Department</dt><dd>Inorganic and Physical Chemistry</dd>
+        <dt>Institute</dt><dd>Indian Institute of Science</dd>
+        <dt>Address</dt><dd>C. V. Raman Road, Bengaluru 560012, India</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--cob);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+footer h2{font-size:clamp(28px,3.4vw,40px)}
+footer p{margin:10px 0 0;opacity:.85;max-width:32em}
+footer .links{margin:0}
+.small{font-size:13px;opacity:.7;margin-top:28px;width:100%}
+</style>
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>For questions about cage chemistry, confined reactions or photocatalysis in water, reach me through my research profiles.</p>
+    </div>
+    <div class="links">
+      <a class="btn solid" href="https://scholar.google.com/citations?user=ipvOc0AAAAAJ&hl=en">Google Scholar</a>
+      <a class="btn" href="https://www.researchgate.net/profile/Shamsad-Ali">ResearchGate</a>
+    </div>
+    <p class="small">© 2026 Shamsad Ali · Department of Inorganic and Physical Chemistry, IISc Bengaluru</p>
+  </div>
+</footer>
+
+<script>
+{
+const pubs=[
+ {id:'p-angew26',y:2026,t:'Water-Soluble Pd₈L₄ Barrel for Binding of Versatile Hydrophobic Dyes and Visible-Light Promoted Catalysis in Aqueous Medium',a:['Pranay Kumar Maitra','Shamsad Ali','Maura Malińska','Partha Sarathi Mukherjee'],j:'Angewandte Chemie International Edition',v:'2026, 65 (16), e9339133',doi:'10.1002/anie.9339133'},
+ {id:'p-chemsci25',y:2025,t:'Host–guest interaction-induced selective oxidation of a substrate inside an aqueous Pd₆L₄ cage',a:['Shamsad Ali','Debsena Chakraborty','Partha Sarathi Mukherjee'],j:'Chemical Science',v:'2025, 16, 15396',doi:'10.1039/d5sc02078f',first:true,oa:true},
+ {id:'p-ic25',y:2025,t:'Chemo-Selective Transformation of Anthracene Derivative within Water-Soluble Coordination Cages Having Different Cavities',a:['Valiyakath Abdul Rinshad','Shamsad Ali','Neal Hickey','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2025, 64 (11), 5619–5627',doi:'10.1021/acs.inorgchem.5c00084'},
+ {id:'p-jacs23',y:2023,t:'Cavity-Shape-Dependent Divergent Chemical Reaction inside Aqueous Pd₆L₄ Cages',a:['Debsena Chakraborty','Shamsad Ali','Pritam Choudhury','Neal Hickey','Partha Sarathi Mukherjee'],j:'Journal of the American Chemical Society',v:'2023, 145 (49), 26973',doi:'10.1021/jacs.3c10191'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('publist').innerHTML=pubs.map(p=>`<li class="pub" id="${p.id}"><div class="yr">${p.y}</div><div><h3><a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a>${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag" style="background:var(--cob)">Open access</span>':''}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="jr"><i>${esc(p.j)}</i> ${esc(p.v)}</p><div class="doi">doi: ${esc(p.doi)}</div></div></li>`).join('');
+
+/* rotating octahedral Pd6L4 cage */
+const s=document.getElementById('cage');
+const V=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+/* 4 alternating faces of the octahedron carry the triangular ligand panels */
+const F=[[0,2,4],[1,3,4],[0,3,5],[1,2,5]];
+const E=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const d=V[i].reduce((a,v,k)=>a+(v-V[j][k])**2,0);if(Math.abs(d-2)<.01)E.push([i,j])}
+let ang=0.6,last=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rot=(p,a)=>{const tx=0.5;let [x,y,z]=p;let X=x*Math.cos(a)+z*Math.sin(a),Z=-x*Math.sin(a)+z*Math.cos(a);let Y=y*Math.cos(tx)-Z*Math.sin(tx);Z=y*Math.sin(tx)+Z*Math.cos(tx);return[X,Y,Z]};
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const R=Math.min(W,H)*0.36,cx=W/2,cy=H/2-6;
+ const P=V.map(v=>{const r=rot(v,ang);return{x:cx+r[0]*R,y:cy+r[1]*R,z:r[2]}});
+ const faces=F.map(f=>({f,z:f.reduce((a,i)=>a+P[i].z,0)/3})).sort((a,b)=>a.z-b.z);
+ let h=`<defs><radialGradient id="pd" cx="35%" cy="35%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d0e6"/><stop offset="1" stop-color="#6b7599"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#ff5db1" stop-opacity=".55"/><stop offset="1" stop-color="#ff5db1" stop-opacity="0"/></radialGradient></defs>`;
+ h+=E.map(([i,j])=>`<line x1="${P[i].x}" y1="${P[i].y}" x2="${P[j].x}" y2="${P[j].y}" stroke="rgba(255,255,255,.28)" stroke-width="1.5" stroke-dasharray="3 5"/>`).join('');
+ const panel=(fc)=>{const pts=fc.f.map(i=>P[i]);const gx=pts.reduce((a,p)=>a+p.x,0)/3,gy=pts.reduce((a,p)=>a+p.y,0)/3;
+  const sh=fc.z>0?.34:.16;
+  let o=`<polygon points="${pts.map(p=>p.x+','+p.y).join(' ')}" fill="rgba(170,190,255,${sh})" stroke="rgba(255,255,255,${fc.z>0?.85:.4})" stroke-width="2.2" stroke-linejoin="round"/>`;
+  o+=pts.map(p=>`<line x1="${gx}" y1="${gy}" x2="${p.x}" y2="${p.y}" stroke="rgba(255,255,255,${fc.z>0?.7:.3})" stroke-width="3" stroke-linecap="round"/>`).join('');
+  o+=`<circle cx="${gx}" cy="${gy}" r="${R*.07}" fill="none" stroke="rgba(255,255,255,${fc.z>0?.8:.35})" stroke-width="2.5"/>`;return o};
+ faces.filter(f=>f.z<=0).forEach(f=>h+=panel(f));
+ /* guest: fused ring (fluorene-like) in the cavity */
+ const g=R*.13,hex=(ox)=>Array.from({length:6},(_,k)=>{const a=Math.PI/3*k+Math.PI/6;return(cx+ox+g*Math.cos(a))+','+(cy+g*Math.sin(a))}).join(' ');
+ h+=`<circle cx="${cx}" cy="${cy}" r="${R*.5}" fill="url(#gl)"/>`;
+ h+=`<g fill="#ff5db1" fill-opacity=".9" stroke="#fff" stroke-width="1.5"><polygon points="${hex(-g*1.6)}"/><polygon points="${hex(g*1.6)}"/><polygon points="${Array.from({length:5},(_,k)=>{const a=-Math.PI/2+2*Math.PI/5*k;return(cx+g*.85*Math.cos(a))+','+(cy+g*.1+g*.85*Math.sin(a))}).join(' ')}"/></g>`;
+ faces.filter(f=>f.z>0).forEach(f=>h+=panel(f));
+ P.map((p,i)=>({p,i})).sort((a,b)=>a.p.z-b.p.z).forEach(({p})=>{const r=R*(.085+.025*p.z);h+=`<circle cx="${p.x+r*.25}" cy="${p.y+r*.35}" r="${r}" fill="rgba(0,0,30,.25)"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="url(#pd)"/>`});
+ const t=P.reduce((a,p)=>p.z>a.z?p:a);
+ h+=`<text x="${t.x+R*.13}" y="${t.y-R*.1}" font-size="14" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:#1d36b8;stroke-width:4px">Pd</text>`;
+ s.innerHTML=h;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const tick=(ts)=>{if(last)ang+=(ts-last)*0.00018;last=ts;draw();if(!reduce)requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
