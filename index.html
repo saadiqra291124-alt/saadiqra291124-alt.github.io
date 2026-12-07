@@ -65,7 +65,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
     <div>
       <h1>Shamsad Ali</h1>
       <p class="role">PhD scholar, Department of Inorganic and Physical Chemistry<br>Indian Institute of Science, Bengaluru</p>
-      <p class="bio">I work in supramolecular chemistry in the group of Prof. Partha Sarathi Mukherjee. I build water-soluble palladium(II) cages and barrels, then use their hollow cavities as tiny flasks: binding guest molecules in water, steering which product forms, and running selective oxidations and light-driven reactions without traditional oxidants.</p>
+      <p class="bio">I work in supramolecular chemistry in the group of Prof. Partha Sarathi Mukherjee. I build water-soluble palladium(II) cages and barrels, then use their hollow cavities as tiny flasks: binding guest molecules in water, steering which product forms, and running selective oxidations and light-driven reactions without traditional oxidants. I also study how cages rearrange into interlocked catenanes.</p>
       <div class="links">
         <a class="btn solid" href="https://scholar.google.com/citations?user=ipvOc0AAAAAJ&hl=en">Google Scholar</a>
         <a class="btn" href="https://www.researchgate.net/profile/Shamsad-Ali">ResearchGate</a>
@@ -213,12 +213,15 @@ footer .links{margin:0}
 {
 const pubs=[
  {id:'p-angew26',y:2026,t:'Water-Soluble Pd₈L₄ Barrel for Binding of Versatile Hydrophobic Dyes and Visible-Light Promoted Catalysis in Aqueous Medium',a:['Pranay Kumar Maitra','Shamsad Ali','Maura Malińska','Partha Sarathi Mukherjee'],j:'Angewandte Chemie International Edition',v:'2026, 65 (16), e9339133',doi:'10.1002/anie.9339133'},
- {id:'p-chemsci25',y:2025,t:'Host–guest interaction-induced selective oxidation of a substrate inside an aqueous Pd₆L₄ cage',a:['Shamsad Ali','Debsena Chakraborty','Partha Sarathi Mukherjee'],j:'Chemical Science',v:'2025, 16, 15396',doi:'10.1039/d5sc02078f',first:true,oa:true},
+ {id:'p-angew25',y:2025,t:'Probing Host–Guest Interactions via Conductance and Thermopower Measurements',a:['Sunil Kumar','Dharmraj Prajapati','Pooja Singh','Shamsad Ali','Arpita Panda','Partha Sarathi Mukherjee','Veerabhadrarao Kaliginedi'],j:'Angewandte Chemie International Edition',v:'2025, 64, e202510782',doi:'10.1002/anie.202510782'},
+ {id:'p-chemsci25',y:2025,t:'Host–guest interaction-induced selective oxidation of a substrate inside an aqueous Pd₆L₄ cage',a:['Shamsad Ali','Debsena Chakraborty','Partha Sarathi Mukherjee'],j:'Chemical Science',v:'2025, 16 (34), 15396–15403',doi:'10.1039/d5sc02078f',first:true,oa:true},
  {id:'p-ic25',y:2025,t:'Chemo-Selective Transformation of Anthracene Derivative within Water-Soluble Coordination Cages Having Different Cavities',a:['Valiyakath Abdul Rinshad','Shamsad Ali','Neal Hickey','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2025, 64 (11), 5619–5627',doi:'10.1021/acs.inorgchem.5c00084'},
- {id:'p-jacs23',y:2023,t:'Cavity-Shape-Dependent Divergent Chemical Reaction inside Aqueous Pd₆L₄ Cages',a:['Debsena Chakraborty','Shamsad Ali','Pritam Choudhury','Neal Hickey','Partha Sarathi Mukherjee'],j:'Journal of the American Chemical Society',v:'2023, 145 (49), 26973',doi:'10.1021/jacs.3c10191'}
+ {id:'p-ic24',y:2024,t:'Solvent- and Concentration-Induced Topological Transformation of a Ruthenium(II)-Based Trigonal Prism to a Triply Interlocked [2]Catenane',a:['Shamsad Ali','Valiyakath Abdul Rinshad','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2024, 63 (45), 21423–21429',doi:'10.1021/acs.inorgchem.4c03339',first:true},
+ {id:'p-jacs23',y:2023,t:'Cavity-Shape-Dependent Divergent Chemical Reaction inside Aqueous Pd₆L₄ Cages',a:['Debsena Chakraborty','Shamsad Ali','Pritam Choudhury','Neal Hickey','Partha Sarathi Mukherjee'],j:'Journal of the American Chemical Society',v:'2023, 145 (49), 26973–26982',doi:'10.1021/jacs.3c10191'},
+ {id:'p-ejoc21',y:2021,t:'Synthesis of Thio-/Selenopyrrolines via SnCl₄-Catalyzed (3+2)-Cycloadditions of Donor–Acceptor Cyclopropanes with Thio-/Selenocyanates',a:['P. R. Singh','P. Kalaramna','Shamsad Ali','Avijit Goswami'],j:'European Journal of Organic Chemistry',v:'2021 (33), 4683–4689',doi:''}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('publist').innerHTML=pubs.map(p=>`<li class="pub" id="${p.id}"><div class="yr">${p.y}</div><div><h3><a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a>${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag" style="background:var(--cob)">Open access</span>':''}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="jr"><i>${esc(p.j)}</i> ${esc(p.v)}</p><div class="doi">doi: ${esc(p.doi)}</div></div></li>`).join('');
+document.getElementById('publist').innerHTML=pubs.map(p=>`<li class="pub" id="${p.id}"><div class="yr">${p.y}</div><div><h3>${p.doi?`<a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a>`:esc(p.t)}${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag" style="background:var(--cob)">Open access</span>':''}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="jr"><i>${esc(p.j)}</i> ${esc(p.v)}</p>${p.doi?`<div class="doi">doi: ${esc(p.doi)}</div>`:''}</div></li>`).join('');
 
 /* rotating octahedral Pd6L4 cage */
 const s=document.getElementById('cage');
