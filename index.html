@@ -25,6 +25,16 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;text-wra
 .wrap{max-width:1180px;margin:0 auto}
 .view{min-height:calc(100svh - 120px)}
 .view[hidden]{display:none!important}
+@keyframes vin{from{opacity:0;transform:translateX(var(--dx,0)) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.view.enter{animation:vin .45s cubic-bezier(.2,.7,.2,1) both}
+.view.enter .wrap>*,.view.enter .themes>*,.view.enter .pubs>li,.view.enter .edu>li,.view.enter .two>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.view.enter .wrap>:nth-child(2),.view.enter .themes>:nth-child(1),.view.enter .pubs>li:nth-child(1),.view.enter .edu>li:nth-child(1),.view.enter .two>:nth-child(1){animation-delay:.08s}
+.view.enter .wrap>:nth-child(3),.view.enter .themes>:nth-child(2),.view.enter .pubs>li:nth-child(2),.view.enter .edu>li:nth-child(2),.view.enter .two>:nth-child(2){animation-delay:.16s}
+.view.enter .themes>:nth-child(3),.view.enter .pubs>li:nth-child(3),.view.enter .edu>li:nth-child(3),.view.enter .two>:nth-child(3){animation-delay:.24s}
+.view.enter .pubs>li:nth-child(n+4){animation-delay:.3s}
+nav ul{position:relative}
+nav .ind{position:absolute;bottom:2px;left:0;height:3px;width:0;border-radius:3px;background:#fff;transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .hero.view{min-height:0}
 #contact.view{display:flex;align-items:center}
 #contact .wrap{width:100%}
@@ -42,7 +52,7 @@ nav b{font-weight:800;font-size:17px}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 @media(max-width:600px){nav ul{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;scrollbar-width:none}nav ul li{flex:none}}
 nav ul a{text-decoration:none;opacity:.85;font-weight:500;font-size:15px;padding:8px 0;display:inline-block}
-nav ul a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+nav ul a[aria-current]{opacity:1}
 nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .hero{background:var(--cob);color:var(--cobInk);padding-top:clamp(24px,4vw,48px);padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px 40px;align-items:center}
@@ -73,6 +83,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
       <li><a href="#members">Members</a></li>
       <li><a href="#skills">Awards &amp; expertise</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="ind" aria-hidden="true"></li>
     </ul>
   </div>
 </nav>
@@ -346,11 +357,20 @@ document.getElementById('publist').innerHTML=pubs.map(p=>`<li class="pub" id="${
 
 const views=[...document.querySelectorAll('.view')];
 const navs=[...document.querySelectorAll('nav ul a')];
+const ind=document.querySelector('nav .ind');let curIdx=-1;
+const moveInd=()=>{const a=navs.find(x=>x.hasAttribute('aria-current'));if(!a){ind.style.width='0';return}
+ const li=a.parentNode;ind.style.width=li.offsetWidth+'px';ind.style.transform='translateX('+li.offsetLeft+'px)';
+ const ul=li.parentNode;if(ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:li.offsetLeft-ul.clientWidth/2+li.offsetWidth/2,behavior:'smooth'})};
+addEventListener('resize',moveInd);
 const route=()=>{let k=decodeURIComponent(location.hash.slice(1))||'about';
  let el=document.getElementById(k);if(!el||!el.closest('.view')){k='about';el=document.getElementById('about')}
  const v=el.closest('.view');
+ const idx=navs.findIndex(x=>x.getAttribute('href')==='#'+v.id);
+ const changed=idx!==curIdx;
  views.forEach(x=>x.hidden=x!==v);
+ if(changed){v.style.setProperty('--dx',curIdx<0?'0px':(idx>curIdx?'40px':'-40px'));v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');curIdx=idx}
  navs.forEach(a=>{if(a.getAttribute('href')==='#'+v.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ moveInd();
  const go=()=>{if(el===v)window.scrollTo(0,0);else el.scrollIntoView()};go();requestAnimationFrame(go);
  const t={about:'',research:'Research',publications:'Publications',education:'Education',skills:'Awards & expertise',members:'Members',contact:'Contact'}[v.id];
  document.title=t?t+' · Shamsad Ali':'Shamsad Ali';
