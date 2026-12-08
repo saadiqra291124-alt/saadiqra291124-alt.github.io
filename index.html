@@ -134,7 +134,12 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 
 <style>
 .pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.pub{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:72px minmax(0,1fr) 260px;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.pub.notoc{grid-template-columns:72px minmax(0,1fr)}
+.toc{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;overflow:hidden}
+.toc img{display:block;width:100%;height:auto;border-radius:8px}
+.toc:hover,.toc:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:900px){.pub{grid-template-columns:72px minmax(0,1fr)}.toc{grid-column:2;max-width:420px;margin-top:10px}}
 .yr{font-weight:800;font-size:22px;color:var(--cob);font-variant-numeric:tabular-nums}
 :root[data-theme=dark] .yr{color:#8fa2ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr{color:#8fa2ff}}
@@ -148,7 +153,7 @@ nav ul a:hover,nav ul a:focus-visible{opacity:1;text-decoration:underline;text-u
 .tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--acc);color:#fff;font-size:12.5px;font-weight:700;vertical-align:2px;white-space:nowrap}
 .doi{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .pub:target{background:var(--soft)}
-@media(max-width:520px){.pub{grid-template-columns:minmax(0,1fr)}.yr{font-size:17px}}
+@media(max-width:520px){.pub,.pub.notoc{grid-template-columns:minmax(0,1fr)}.toc{grid-column:1}.yr{font-size:17px}}
 </style>
 <section class="band" id="publications" style="padding-top:0">
   <div class="wrap">
@@ -319,16 +324,16 @@ footer .links{margin:0}
 <script>
 {
 const pubs=[
- {id:'p-angew26',y:2026,t:'Water-Soluble Pd₈L₄ Barrel for Binding of Versatile Hydrophobic Dyes and Visible-Light Promoted Catalysis in Aqueous Medium',a:['Pranay Kumar Maitra','Shamsad Ali','Maura Malińska','Partha Sarathi Mukherjee'],j:'Angewandte Chemie International Edition',v:'2026, 65 (16), e9339133',doi:'10.1002/anie.9339133'},
- {id:'p-angew25',y:2025,t:'Probing Host–Guest Interactions via Conductance and Thermopower Measurements',a:['Sunil Kumar','Dharmraj Prajapati','Pooja Singh','Shamsad Ali','Arpita Panda','Partha Sarathi Mukherjee','Veerabhadrarao Kaliginedi'],j:'Angewandte Chemie International Edition',v:'2025, 64, e202510782',doi:'10.1002/anie.202510782'},
- {id:'p-chemsci25',y:2025,t:'Host–guest interaction-induced selective oxidation of a substrate inside an aqueous Pd₆L₄ cage',a:['Shamsad Ali','Debsena Chakraborty','Partha Sarathi Mukherjee'],j:'Chemical Science',v:'2025, 16 (34), 15396–15403',doi:'10.1039/d5sc02078f',first:true,oa:true},
- {id:'p-ic25',y:2025,t:'Chemo-Selective Transformation of Anthracene Derivative within Water-Soluble Coordination Cages Having Different Cavities',a:['Valiyakath Abdul Rinshad','Shamsad Ali','Neal Hickey','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2025, 64 (11), 5619–5627',doi:'10.1021/acs.inorgchem.5c00084'},
- {id:'p-ic24',y:2024,t:'Solvent- and Concentration-Induced Topological Transformation of a Ruthenium(II)-Based Trigonal Prism to a Triply Interlocked [2]Catenane',a:['Shamsad Ali','Valiyakath Abdul Rinshad','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2024, 63 (45), 21423–21429',doi:'10.1021/acs.inorgchem.4c03339',first:true},
- {id:'p-jacs23',y:2023,t:'Cavity-Shape-Dependent Divergent Chemical Reaction inside Aqueous Pd₆L₄ Cages',a:['Debsena Chakraborty','Shamsad Ali','Pritam Choudhury','Neal Hickey','Partha Sarathi Mukherjee'],j:'Journal of the American Chemical Society',v:'2023, 145 (49), 26973–26982',doi:'10.1021/jacs.3c10191'},
- {id:'p-ejoc21',y:2021,t:'Synthesis of Thio-/Selenopyrrolines via SnCl₄-Catalyzed (3+2)-Cycloadditions of Donor–Acceptor Cyclopropanes with Thio-/Selenocyanates',a:['P. R. Singh','P. Kalaramna','Shamsad Ali','Avijit Goswami'],j:'European Journal of Organic Chemistry',v:'2021 (33), 4683–4689',doi:''}
+ {id:'p-angew26',toc:'toc/angew2026.png',y:2026,t:'Water-Soluble Pd₈L₄ Barrel for Binding of Versatile Hydrophobic Dyes and Visible-Light Promoted Catalysis in Aqueous Medium',a:['Pranay Kumar Maitra','Shamsad Ali','Maura Malińska','Partha Sarathi Mukherjee'],j:'Angewandte Chemie International Edition',v:'2026, 65 (16), e9339133',doi:'10.1002/anie.9339133'},
+ {id:'p-angew25',toc:'toc/angew2025.png',y:2025,t:'Probing Host–Guest Interactions via Conductance and Thermopower Measurements',a:['Sunil Kumar','Dharmraj Prajapati','Pooja Singh','Shamsad Ali','Arpita Panda','Partha Sarathi Mukherjee','Veerabhadrarao Kaliginedi'],j:'Angewandte Chemie International Edition',v:'2025, 64, e202510782',doi:'10.1002/anie.202510782'},
+ {id:'p-chemsci25',toc:'toc/chemsci2025.png',y:2025,t:'Host–guest interaction-induced selective oxidation of a substrate inside an aqueous Pd₆L₄ cage',a:['Shamsad Ali','Debsena Chakraborty','Partha Sarathi Mukherjee'],j:'Chemical Science',v:'2025, 16 (34), 15396–15403',doi:'10.1039/d5sc02078f',first:true,oa:true},
+ {id:'p-ic25',toc:'toc/inorgchem2025.png',y:2025,t:'Chemo-Selective Transformation of Anthracene Derivative within Water-Soluble Coordination Cages Having Different Cavities',a:['Valiyakath Abdul Rinshad','Shamsad Ali','Neal Hickey','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2025, 64 (11), 5619–5627',doi:'10.1021/acs.inorgchem.5c00084'},
+ {id:'p-ic24',toc:'toc/inorgchem2024.png',y:2024,t:'Solvent- and Concentration-Induced Topological Transformation of a Ruthenium(II)-Based Trigonal Prism to a Triply Interlocked [2]Catenane',a:['Shamsad Ali','Valiyakath Abdul Rinshad','Partha Sarathi Mukherjee'],j:'Inorganic Chemistry',v:'2024, 63 (45), 21423–21429',doi:'10.1021/acs.inorgchem.4c03339',first:true},
+ {id:'p-jacs23',toc:'toc/jacs2023.png',y:2023,t:'Cavity-Shape-Dependent Divergent Chemical Reaction inside Aqueous Pd₆L₄ Cages',a:['Debsena Chakraborty','Shamsad Ali','Pritam Choudhury','Neal Hickey','Partha Sarathi Mukherjee'],j:'Journal of the American Chemical Society',v:'2023, 145 (49), 26973–26982',doi:'10.1021/jacs.3c10191'},
+ {id:'p-ejoc21',toc:'toc/ejoc2021.png',y:2021,t:'Synthesis of Thio-/Selenopyrrolines via SnCl₄-Catalyzed (3+2)-Cycloadditions of Donor–Acceptor Cyclopropanes with Thio-/Selenocyanates',a:['P. R. Singh','P. Kalaramna','Shamsad Ali','Avijit Goswami'],j:'European Journal of Organic Chemistry',v:'2021 (33), 4683–4689',doi:''}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('publist').innerHTML=pubs.map(p=>`<li class="pub" id="${p.id}"><div class="yr">${p.y}</div><div><h3>${p.doi?`<a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a>`:esc(p.t)}${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag" style="background:var(--cob)">Open access</span>':''}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="jr"><i>${esc(p.j)}</i> ${esc(p.v)}</p>${p.doi?`<div class="doi">doi: ${esc(p.doi)}</div>`:''}</div></li>`).join('');
+document.getElementById('publist').innerHTML=pubs.map(p=>`<li class="pub" id="${p.id}"><div class="yr">${p.y}</div><div><h3>${p.doi?`<a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a>`:esc(p.t)}${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag" style="background:var(--cob)">Open access</span>':''}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="jr"><i>${esc(p.j)}</i> ${esc(p.v)}</p>${p.doi?`<div class="doi">doi: ${esc(p.doi)}</div>`:''}</div>${p.toc?`<a class="toc" href="${esc(p.toc)}" target="_blank" rel="noopener"><img src="${esc(p.toc)}" alt="Table of contents graphic: ${esc(p.t)}" loading="lazy" onerror="const l=this.closest('li');l.classList.add('notoc');this.parentNode.remove()"></a>`:''}</li>`).join('');
 
 const home=document.getElementById('home'),mem=document.getElementById('members');
 const route=()=>{const k=location.hash.slice(1);const m=k==='members';mem.hidden=!m;home.hidden=m;
