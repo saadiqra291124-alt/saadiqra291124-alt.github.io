@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<script>try{const t=localStorage.getItem("sa-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Shamsad Ali</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,11 +48,21 @@ h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing
 .menu a:hover,.menu a:focus-visible{background:var(--tint);color:var(--pri)}
 .menu a[aria-current]{color:var(--pri)}
 .menu .ind{position:absolute;bottom:0;left:0;height:3px;width:0;border-radius:3px;background:var(--acc);transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-@media(max-width:900px){.menu{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.menu li{flex:none}}
+.right{display:flex;align-items:center;gap:8px;min-width:0}
+.tgl{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--tint);color:var(--pri);display:grid;place-items:center;cursor:pointer;transition:transform .3s}
+.tgl:hover,.tgl:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tgl:active{transform:rotate(30deg)}
+.tgl svg{width:20px;height:20px}
+.tgl .sun{display:none}
+:root[data-theme=dark] .tgl .sun{display:block}:root[data-theme=dark] .tgl .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tgl .sun{display:block}:root:not([data-theme=light]) .tgl .moon{display:none}}
+body,.top,.theme,.pub,.panel,.edu li,.pi,.ct a,.pagehead,.motion{transition:background-color .35s,color .35s,border-color .35s}
+@media(max-width:900px){.right{width:100%}.right nav{flex:1;min-width:0}.menu{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.menu li{flex:none}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#home"><span class="mono" aria-hidden="true">SA</span><span><b>Shamsad Ali</b><small>Supramolecular chemistry · IISc Bengaluru</small></span></a>
+    <div class="right">
     <nav aria-label="Main">
       <ul class="menu">
         <li><a href="#home">Home</a></li>
@@ -64,6 +75,8 @@ h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing
         <li class="ind" aria-hidden="true"></li>
       </ul>
     </nav>
+    <button class="tgl" id="tgl" type="button" aria-label="Switch to dark theme" title="Switch light / dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    </div>
   </div>
 </header>
 
@@ -93,7 +106,7 @@ h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing
 .about p{margin:14px 0 0;max-width:42em}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font:600 15px/1 Poppins,sans-serif;text-decoration:none;border:1.5px solid var(--pri);color:var(--pri);background:transparent}
-.btn.solid{background:var(--priS);border-color:var(--priS);color:#fff}
+.btn.solid{background:light-dark(#143d6b,#2a64a8);border-color:light-dark(#143d6b,#2a64a8);color:#fff}
 .btn:hover,.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about figure{max-width:260px}}
 .two-col{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
@@ -435,6 +448,11 @@ const route=()=>{let k=decodeURIComponent(location.hash.slice(1))||'home';
  document.title=titles[v.id]?titles[v.id]+' · Shamsad Ali':'Shamsad Ali';
  if(v.id==='home')requestAnimationFrame(draw)};
 addEventListener('hashchange',route);route();
+const root=document.documentElement,tg=document.getElementById('tgl');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const syncT=()=>{const d=isDark();tg.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#0f1828':'#ffffff'};
+tg.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('sa-theme',n)}catch(e){}syncT();if(!document.getElementById('home').hidden)draw()});
+syncT();
 /* 3D research scenes (hand-rolled projection, SVG output) */
 const S3=(()=>{
  const NS='http://www.w3.org/2000/svg';
