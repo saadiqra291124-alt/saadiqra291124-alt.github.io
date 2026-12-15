@@ -163,7 +163,7 @@ h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing
 .crumb a{color:var(--acc);text-decoration:none}
 .themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .theme{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(20,61,107,.06)}
-.theme svg{width:100%;height:170px;display:block;background:var(--tint);color:var(--pri);padding:12px 10px 6px}
+.theme svg{width:100%;height:auto;aspect-ratio:300/172;display:block;background:var(--tint);color:var(--pri);padding:12px 10px 6px}
 .theme:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,61,107,.12)}
 .theme{transition:transform .25s,box-shadow .25s}
 .theme .in{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -177,55 +177,15 @@ h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;letter-spacing
   <div class="band">
     <div class="wrap themes">
       <article class="theme rise" style="--i:0">
-        <svg viewBox="0 0 300 140" aria-hidden="true" class="anim">
-<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
- <g><path d="M75 37 L108 56 L108 94 L75 113 L42 94 L42 56Z" opacity=".75"/><g fill="currentColor"><circle cx="75" cy="37" r="4"/><circle cx="108" cy="56" r="4"/><circle cx="108" cy="94" r="4"/><circle cx="75" cy="113" r="4"/><circle cx="42" cy="94" r="4"/><circle cx="42" cy="56" r="4"/></g>
- <animateTransform attributeName="transform" type="rotate" from="0 75 75" to="360 75 75" dur="24s" repeatCount="indefinite"/></g>
- <g><rect x="190" y="40" width="70" height="70" rx="6" opacity=".75"/><g fill="currentColor"><circle cx="190" cy="40" r="4"/><circle cx="260" cy="40" r="4"/><circle cx="260" cy="110" r="4"/><circle cx="190" cy="110" r="4"/></g>
- <animateTransform attributeName="transform" type="rotate" from="360 225 75" to="0 225 75" dur="30s" repeatCount="indefinite"/></g>
-</g>
-<circle r="8" fill="var(--acc)"><animateMotion dur="4.5s" repeatCount="indefinite" path="M150 14 Q110 14 75 75" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="4.5s" repeatCount="indefinite"/></circle>
-<circle r="8" fill="var(--acc)"><animateMotion dur="4.5s" repeatCount="indefinite" path="M150 14 Q190 14 225 75" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="4.5s" repeatCount="indefinite"/></circle>
-<polygon points="75,63 86,81 64,81" fill="var(--acc)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.55;.9;1" dur="4.5s" repeatCount="indefinite"/></polygon>
-<rect x="216" y="66" width="18" height="18" rx="3" fill="#2b8a3e" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.55;.9;1" dur="4.5s" repeatCount="indefinite"/></rect>
-<text x="75" y="136" font-size="12" text-anchor="middle" fill="currentColor">product A</text><text x="225" y="136" font-size="12" text-anchor="middle" fill="currentColor">product B</text>
-</svg>
+        <svg viewBox="0 0 300 172" aria-hidden="true" data-s3="shape"></svg>
         <div class="in"><h3>Shape-controlled reactions</h3><p>The same substrate, placed inside Pd<sub>6</sub>L<sub>4</sub> cages of different shapes, gives different, non-isomeric products. Anthrone and anthracene derivatives follow divergent, chemo-selective pathways set by the cavity.</p><a class="ref" href="#p-jacs23">JACS 2023 · Inorg. Chem. 2025 →</a></div>
       </article>
       <article class="theme rise" style="--i:1">
-        <svg viewBox="0 0 300 140" aria-hidden="true" class="anim">
-<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
- <g><path d="M150 26 L192 50 L192 98 L150 122 L108 98 L108 50Z" opacity=".75"/><path d="M150 26 L150 74 L192 98 M150 74 L108 98" opacity=".35"/><g fill="currentColor"><circle cx="150" cy="26" r="4"/><circle cx="192" cy="50" r="4"/><circle cx="192" cy="98" r="4"/><circle cx="150" cy="122" r="4"/><circle cx="108" cy="98" r="4"/><circle cx="108" cy="50" r="4"/></g>
- <animateTransform attributeName="transform" type="scale" values="1;1.04;1" dur="3s" repeatCount="indefinite" additive="sum"/></g>
-</g>
-<g fill="currentColor" opacity=".35">
- <circle r="9"><animateMotion dur="7s" repeatCount="indefinite" path="M150 74 m-70 0 a70 52 0 1 0 140 0 a70 52 0 1 0 -140 0"/></circle>
- <circle r="9"><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M150 74 m70 0 a70 52 0 1 1 -140 0 a70 52 0 1 1 140 0"/></circle>
- <circle r="9"><animateMotion dur="8s" begin="-5s" repeatCount="indefinite" path="M150 74 m-70 0 a70 52 0 1 0 140 0 a70 52 0 1 0 -140 0"/></circle>
-</g>
-<g>
- <g fill="var(--acc)" stroke="#fff" stroke-width="1"><polygon points="-14,-5 -8,-9 -2,-5 -2,3 -8,7 -14,3"/><polygon points="2,-5 8,-9 14,-5 14,3 8,7 2,3"/></g>
- <g opacity="0"><circle cx="0" cy="-15" r="5" fill="#d6336c"/><text x="0" y="-12" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">O</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.55;.95;1" dur="6s" repeatCount="indefinite"/></g>
- <animateMotion dur="6s" repeatCount="indefinite" path="M10 74 L150 74 L290 74" keyPoints="0;.5;.5;1" keyTimes="0;.35;.65;1" calcMode="linear"/>
-</g>
-<circle cx="150" cy="74" r="26" fill="var(--acc)" opacity="0"><animate attributeName="opacity" values="0;0;.25;0;0" keyTimes="0;.4;.5;.62;1" dur="6s" repeatCount="indefinite"/></circle>
-</svg>
+        <svg viewBox="0 0 300 172" aria-hidden="true" data-s3="ox"></svg>
         <div class="in"><h3>Selective oxidation by binding</h3><p>Benzylic C(sp<sup>3</sup>)–H bonds of alkylarenes oxidise inside an aqueous Pd<sub>6</sub>L<sub>4</sub> cage with no traditional oxidant. Because the cage binds fluorene more tightly than its bromo analogues, it picks fluorene out of a mixture and oxidises it selectively.</p><a class="ref" href="#p-chemsci25">Chem. Sci. 2025, first author →</a></div>
       </article>
       <article class="theme rise" style="--i:2">
-        <svg viewBox="0 0 300 140" aria-hidden="true" class="anim">
-<g stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8">
- <path d="M150 2 V24"><animate attributeName="stroke-dashoffset" values="28;0" dur=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.38;.42;.68;.72;1" dur="6s" repeatCount="indefinite"/></path>
- <path d="M118 6 L128 26"><animate attributeName="stroke-dashoffset" values="28;0" dur=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.38;.42;.68;.72;1" dur="6s" repeatCount="indefinite"/></path>
- <path d="M182 6 L172 26"><animate attributeName="stroke-dashoffset" values="28;0" dur=".8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.38;.42;.68;.72;1" dur="6s" repeatCount="indefinite"/></path>
-</g>
-<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="58" y="34" width="184" height="80" rx="40" opacity=".75"/><path d="M98 34 V114 M150 34 V114 M202 34 V114" opacity=".3"/></g>
-<g fill="currentColor"><circle cx="98" cy="34" r="4"/><circle cx="150" cy="34" r="4"/><circle cx="202" cy="34" r="4"/><circle cx="98" cy="114" r="4"/><circle cx="150" cy="114" r="4"/><circle cx="202" cy="114" r="4"/></g>
-<ellipse cx="150" cy="74" rx="60" ry="26" fill="var(--acc)" opacity="0"><animate attributeName="opacity" values="0;0;.18;.05;.18;0;0" keyTimes="0;.4;.48;.55;.62;.7;1" dur="6s" repeatCount="indefinite"/></ellipse>
-<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--acc)"><animateMotion dur="6s" repeatCount="indefinite" path="M-30 74 L150 74" keyPoints="0;1;1;1" keyTimes="0;.35;.9;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;1;0;1" keyTimes="0;.35;.88;.95;1" dur="6s" repeatCount="indefinite"/></rect>
-<g fill="#2b8a3e"><path d="M0 -8 L2.5 -2.5 L8 0 L2.5 2.5 L0 8 L-2.5 2.5 L-8 0 L-2.5 -2.5Z"><animateMotion dur="6s" repeatCount="indefinite" path="M150 74 L300 74" keyPoints="0;0;1" keyTimes="0;.7;1" calcMode="linear"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.68;.72;1" dur="6s" repeatCount="indefinite"/></path></g>
-<text x="150" y="136" font-size="12" text-anchor="middle" fill="currentColor">dye in · light on · product out</text>
-</svg>
+        <svg viewBox="0 0 300 172" aria-hidden="true" data-s3="bar"></svg>
         <div class="in"><h3>Barrels for dyes and light</h3><p>A water-soluble Pd<sub>8</sub>L<sub>4</sub> barrel takes up a range of hydrophobic dyes in water. With a benzothiadiazole-dithiophene photosensitiser inside, it becomes a visible-light photocatalyst for C–H functionalisation of indoles.</p><a class="ref" href="#p-angew26">Angew. Chem. Int. Ed. 2026 →</a></div>
       </article>
     </div>
@@ -475,7 +435,75 @@ const route=()=>{let k=decodeURIComponent(location.hash.slice(1))||'home';
  document.title=titles[v.id]?titles[v.id]+' · Shamsad Ali':'Shamsad Ali';
  if(v.id==='home')requestAnimationFrame(draw)};
 addEventListener('hashchange',route);route();
-if(reduce)document.querySelectorAll('svg.anim').forEach(x=>{try{x.pauseAnimations()}catch(e){}});
+/* 3D research scenes (hand-rolled projection, SVG output) */
+const S3=(()=>{
+ const NS='http://www.w3.org/2000/svg';
+ const rY=(p,a)=>[p[0]*Math.cos(a)+p[2]*Math.sin(a),p[1],-p[0]*Math.sin(a)+p[2]*Math.cos(a)];
+ const rX=(p,a)=>[p[0],p[1]*Math.cos(a)-p[2]*Math.sin(a),p[1]*Math.sin(a)+p[2]*Math.cos(a)];
+ const rZ=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a),p[2]];
+ const P=(p,c)=>{const k=5/(5-p[2]);return{x:c.x+p[0]*c.R*k,y:c.y-p[1]*c.R*k,z:p[2],k}};
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+ const sc=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+ const OCT={v:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],panels:[[0,2,4],[1,3,4],[0,3,5],[1,2,5]]};
+ OCT.e=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const d=OCT.v[i].reduce((a,v,k)=>a+(v-OCT.v[j][k])**2,0);if(Math.abs(d-2)<.01)OCT.e.push([i,j])}
+ const PRISM=(()=>{const v=[];for(let s of[1,-1])for(let k=0;k<3;k++){const a=k*2*Math.PI/3;v.push([Math.cos(a)*.95,s*.7,Math.sin(a)*.95])}
+  return{v,panels:[[0,1,2],[3,4,5]],e:[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]]}})();
+ const TET=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>sc(p,.22)),TETF=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+ const CUBE=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])CUBE.push(sc([x,y,z],.17));
+ const CUBEF=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+ const BAR=(()=>{const v=[];for(const x of[-1.15,1.15])for(const[y,z]of[[.6,.6],[.6,-.6],[-.6,-.6],[-.6,.6]])v.push([x,y,z]);
+  return{v,panels:[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],e:[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]}})();
+ const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+ const seg=(t,a,b)=>ease((t-a)/(b-a));
+ function cage(L,shape,tf,c,o={}){
+  const V=shape.v.map(p=>P(tf(p),c));
+  shape.panels.forEach(f=>{const pts=f.map(i=>V[i]);const z=pts.reduce((a,p)=>a+p.z,0)/pts.length;
+   L.push({z:z-.05,s:`<polygon points="${pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="currentColor" fill-opacity="${(z>0?.22:.1)}" stroke="currentColor" stroke-opacity="${z>0?.9:.45}" stroke-width="2" stroke-linejoin="round"/>`})});
+  shape.e.forEach(([i,j])=>{const a=V[i],b=V[j];L.push({z:(a.z+b.z)/2-.1,s:`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="currentColor" stroke-opacity="${(a.z+b.z)/2>0?.7:.3}" stroke-width="1.6"/>`})});
+  V.forEach(p=>L.push({z:p.z+.02,s:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(o.pd||5.5)*p.k}" fill="url(#${c.id}pd)"/>`}));
+ }
+ function ball(L,p,c,r,fill,op=1){const q=P(p,c);L.push({z:q.z+.03,s:`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(r*q.k).toFixed(2)}" fill="${fill}" opacity="${op}"/>`})}
+ function poly(L,verts,faces,tf,c,fill,op){const V=verts.map(p=>P(tf(p),c));faces.forEach(f=>{const pts=f.map(i=>V[i]);const z=pts.reduce((a,p)=>a+p.z,0)/pts.length;L.push({z:z+.04,s:`<polygon points="${pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="${fill}" fill-opacity="${op*(z>-.1?.95:.6)}" stroke="#fff" stroke-opacity="${op*.7}" stroke-width="1"/>`})})}
+ const defs=id=>`<defs><radialGradient id="${id}pd" cx="35%" cy="30%"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b7c3d8"/><stop offset="1" stop-color="#3d4f6d"/></radialGradient><radialGradient id="${id}g" cx="35%" cy="30%"><stop offset="0" stop-color="#ffd2c2"/><stop offset=".5" stop-color="#e4572e"/><stop offset="1" stop-color="#8f2a10"/></radialGradient><radialGradient id="${id}gr" cx="35%" cy="30%"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#8a95a8"/></radialGradient><radialGradient id="${id}o" cx="35%" cy="30%"><stop offset="0" stop-color="#ffd0dc"/><stop offset="1" stop-color="#c2255c"/></radialGradient><radialGradient id="${id}glow"><stop offset="0" stop-color="#e4572e" stop-opacity=".45"/><stop offset="1" stop-color="#e4572e" stop-opacity="0"/></radialGradient></defs>`;
+ const out=L=>L.sort((a,b)=>a.z-b.z).map(x=>x.s).join('');
+ const scenes={
+  shape(t,id){const L=[],T=t%5,a=t*.5;
+   const cA={x:80,y:86,R:40,id},cB={x:222,y:86,R:44,id};
+   const tf=p=>rX(rY(p,a),.35),tfB=p=>rX(rY(p,-a*.8),.35);
+   cage(L,OCT,tf,cA);cage(L,PRISM,tfB,cB);
+   const m=seg(T,0,2),pr=seg(T,2,2.5)*(1-seg(T,4.5,5));
+   if(T<2.2){ball(L,[0,2.4-2.4*m,0],cA,9,`url(#${id}g)`);ball(L,[0,2.2-2.2*m,0],cB,9,`url(#${id}g)`)}
+   if(pr>0){poly(L,TET,TETF,p=>rX(rY(sc(p,.6+.4*pr),t*1.4),.4),cA,'#e4572e',pr);poly(L,CUBE,CUBEF,p=>rX(rY(sc(p,.6+.4*pr),-t*1.2),.4),cB,'#2b8a3e',pr)}
+   return defs(id)+out(L)+`<text x="80" y="164" font-size="12" text-anchor="middle" fill="currentColor">product A</text><text x="222" y="164" font-size="12" text-anchor="middle" fill="currentColor">product B</text>`},
+  ox(t,id){const L=[],T=t%6,c={x:150,y:80,R:54,id};
+   const tf=p=>rX(rY(p,t*.45),.4);cage(L,OCT,tf,c,{pd:6});
+   for(let k=0;k<3;k++){const a=t*(.9+k*.15)+k*2.1;ball(L,rX([Math.cos(a)*1.7,Math.sin(a*1.3)*.25,Math.sin(a)*1.5],.2),c,6.5,`url(#${id}gr)`)}
+   const x=T<2.2?-2.6+2.6*seg(T,0,2.2):T<4?0:2.8*seg(T,4,5.6);
+   const g=[x,0,0];const sp=t*2;
+   ball(L,add(g,rY([-.17,0,0],sp)),c,7.5,`url(#${id}g)`);ball(L,add(g,rY([.17,0,0],sp)),c,7.5,`url(#${id}g)`);
+   const ox=seg(T,2.6,3.1);if(ox>0&&T<5.8)ball(L,add(g,rY([0,.24,.05],sp)),c,5*ox,`url(#${id}o)`);
+   const glow=seg(T,2.2,2.6)*(1-seg(T,3.4,4));
+   return defs(id)+(glow>0?`<circle cx="150" cy="80" r="44" fill="url(#${id}glow)" opacity="${glow}"/>`:'')+out(L)+`<text x="150" y="164" font-size="12" text-anchor="middle" fill="currentColor">fluorene in · O added · product out</text>`},
+  bar(t,id){const L=[],T=t%6,c={x:150,y:84,R:46,id};
+   const tf=p=>rY(rX(p,t*.6),-.45);cage(L,BAR,tf,c,{pd:6});
+   const dx=T<2.2?-2.7+2.7*seg(T,0,2.2):0,show=T<4.4;
+   if(show)[-.32,0,.32].forEach(o=>ball(L,rY([dx+o,0,0],-.45),c,8.5,`url(#${id}g)`));
+   const pr=seg(T,4.2,6);if(T>4.2)ball(L,rY([2.8*pr,0,0],-.45),c,9*(1-pr*.3),'#2b8a3e',1-pr*.2);
+   const lit=seg(T,2.2,2.5)*(1-seg(T,4,4.3));
+   let rays='';if(lit>0)for(let k=-1;k<=1;k++){rays+=`<line x1="${150+k*34}" y1="4" x2="${150+k*20}" y2="28" stroke="#e4572e" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7" stroke-dashoffset="${(-t*40)%26}" opacity="${lit}"/>`}
+   return defs(id)+rays+(lit>0?`<ellipse cx="150" cy="84" rx="70" ry="34" fill="url(#${id}glow)" opacity="${lit}"/>`:'')+out(L)+`<text x="150" y="164" font-size="12" text-anchor="middle" fill="currentColor">dye in · light on · product out</text>`}
+ };
+ return scenes;
+})();
+const s3els=[...document.querySelectorAll('svg[data-s3]')];
+const s3vis=new Set();
+const s3io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?s3vis.add(e.target):s3vis.delete(e.target)));
+s3els.forEach((el,i)=>{el.dataset.id='s3'+i;s3io.observe(el)});
+const s3draw=t=>{s3els.forEach(el=>{if(s3vis.has(el)||t===null)el.innerHTML=S3[el.dataset.s3](t??1.2,el.dataset.id)})};
+let s3t0=null;
+const s3tick=ts=>{if(s3t0===null)s3t0=ts;if(!document.getElementById('research').hidden)s3draw((ts-s3t0)/1000);requestAnimationFrame(s3tick)};
+if(reduce)s3draw(null);else requestAnimationFrame(s3tick);
+
 }
 </script>
 </body>
