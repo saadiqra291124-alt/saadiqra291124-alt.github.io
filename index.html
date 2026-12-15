@@ -214,6 +214,7 @@ body,.top,.theme,.pub,.panel,.edu li,.pi,.ct a,.pagehead,.motion{transition:back
 .toc img{display:block;width:100%;height:auto;border-radius:6px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:600 13.5px/1.3 Poppins,sans-serif}
 .meta .jn{color:var(--pri)}
+.meta .no{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:50%;background:var(--acc);color:#fff;font:700 15px/1 Poppins,sans-serif;margin-right:4px}
 .meta .yr{background:var(--priS);color:#fff;padding:2px 9px;border-radius:6px}
 .tag{padding:2px 9px;border-radius:6px;background:var(--acc);color:#fff;white-space:nowrap}
 .tag.oa{background:#2b8a3e}
@@ -387,7 +388,7 @@ const pubs=[
  {id:'p-ejoc21',toc:'TOC/ejoc2021.png',y:2021,t:'Synthesis of Thio-/Selenopyrrolines via SnCl₄-Catalyzed (3+2)-Cycloadditions of Donor–Acceptor Cyclopropanes with Thio-/Selenocyanates',a:['P. R. Singh','P. Kalaramna','Shamsad Ali','Avijit Goswami'],j:'European Journal of Organic Chemistry',v:'2021 (33), 4683–4689',doi:'10.1002/ejoc.202100846'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=(p,i,idp)=>`<li class="pub rise" style="--i:${Math.min(i,5)}"${idp?` id="${p.id}"`:''}>${p.toc?`<a class="toc" href="${p.doi?'https://doi.org/'+esc(p.doi):esc(p.toc)}"><img src="${esc(p.toc)}" alt="Graphical abstract: ${esc(p.t)}" loading="lazy" onerror="const l=this.closest('li');l.classList.add('notoc');this.parentNode.remove()"></a>`:''}<div><div class="meta"><span class="yr">${p.y}</span><span class="jn">${esc(p.j)}</span>${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag oa">Open access</span>':''}</div><h3>${esc(p.t)}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="vol">${esc(p.v)}</p>${p.doi?`<a class="read" href="https://doi.org/${esc(p.doi)}">Read the paper →</a>`:''}</div></li>`;
+const card=(p,i,idp)=>`<li class="pub rise" style="--i:${Math.min(i,5)}"${idp?` id="${p.id}"`:''}>${p.toc?`<a class="toc" href="${p.doi?'https://doi.org/'+esc(p.doi):esc(p.toc)}"><img src="${esc(p.toc)}" alt="Graphical abstract: ${esc(p.t)}" loading="lazy" onerror="const l=this.closest('li');l.classList.add('notoc');this.parentNode.remove()"></a>`:''}<div><div class="meta">${idp?`<span class="no" aria-label="Publication ${pubs.length-i}">${pubs.length-i}</span>`:''}<span class="yr">${p.y}</span><span class="jn">${esc(p.j)}</span>${p.first?'<span class="tag">First author</span>':''}${p.oa?'<span class="tag oa">Open access</span>':''}</div><h3>${esc(p.t)}</h3><p class="au">${p.a.map(n=>n==='Shamsad Ali'?'<b>Shamsad Ali</b>':esc(n)).join(', ')}</p><p class="vol">${esc(p.v)}</p>${p.doi?`<a class="read" href="https://doi.org/${esc(p.doi)}">Read the paper →</a>`:''}</div></li>`;
 document.getElementById('publist').innerHTML=pubs.map((p,i)=>card(p,i,true)).join('');
 document.getElementById('recent').innerHTML='<ol class="pubs" style="gap:0">'+pubs.slice(0,3).map((p,i)=>card(p,i,false)).join('')+'</ol>';
 
